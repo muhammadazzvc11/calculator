@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+        
+        .calculator {
+            width: 370px;
+            background: #0f0f23;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .display {
+            background: #1e1e3f;
+            color: #fff;
+            font-size: 28px;
+            padding: 15px;
+            text-align: right;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            min-height: 60px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .num {
+            background: #2a2a4a;
+        }
+        
+        .operator {
+            background: #ff6b35;
+        }
+        
+        .function {
+            background: #4a4a7a;
+        }
+        
+        .equals {
+            background: #ff6b35;
+            grid-column: span 2;
+        }
+        
+        .clear {
+            background: #e63946;
+        }
+        
+        .zero {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('1')">1</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('2')">2</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('3')">3</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('4')">4</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('5')">5</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('6')">6</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('7')">7</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('8')">8</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay('9')">9</button>
+            <button style="border-radius: 50px;" class="num" onclick="appendToDisplay(',')">,</button>
+            <button style="border-radius: 50px;" class="num zero" onclick="appendToDisplay('0')">0</button>
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay('(')">(</button>
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay(')')">)</button>           
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay('Math.sqrt(')">√</button>
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay('Math.cbrt(')">∛</button>
+            <button style="border-radius: 50px;" class="function" >sin</button>
+            <button style="border-radius: 50px;" class="function" >cos</button>
+            <button style="border-radius: 50px;" class="function" >taт</button>            
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay('**2')">x²</button>
+            <button style="border-radius: 50px;" class="function" onclick="appendToDisplay('**3')">x³</button>                       
+            <button style="border-radius: 50px;" class="operator" onclick="appendToDisplay('-')">-</button>
+            <button style="border-radius: 50px;" class="operator" onclick="appendToDisplay('+')">+</button>
+            <button style="border-radius: 50px;" class="operator" onclick="appendToDisplay('/')">/</button>
+            <button style="border-radius: 50px;" class="operator" onclick="appendToDisplay('*')">*</button> 
+            <button style="border-radius: 50px;" class="equals" onclick="calculate()">=</button>
+            <button style="border-radius: 50px;" class="clear" onclick="clearAll()">AC</button>
+             <button style="border-radius: 50px;" class="clear" onclick="clearAll()">👨🏿‍🦲</button>   
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let expression = '0';
+        let shouldResetDisplay = false;
+
+        function updateDisplay() {
+            display.textContent = expression;
+        }
+
+        function appendToDisplay(value) {
+            if (shouldResetDisplay) {
+                expression = '0';
+                shouldResetDisplay = false;
+            }
+            
+            if (expression === '0' && value !== '.') {
+                expression = value;
+            } else {
+                expression += value;
+            }
+            updateDisplay();
+        }
+
+        function clearAll() {
+            expression = '0';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (expression.length === 1) {
+                expression = '0';
+            } else {
+                expression = expression.slice(0, -1);
+            }
+            updateDisplay();
+        }
+
+        function factorial(n) {
+            if (n < 0) return NaN;
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        function calculate() {
+            try {
+                // Replace factorial notation
+                let expr = expression.replace(/(\d+)!/g, (match, num) => {
+                    return factorial(parseInt(num));
+                });
+                
+                // Evaluate the expression
+                let result = eval(expr);
+                
+                // Handle special cases
+                if (result === Infinity) {
+                    expression = 'Infinity';
+                } else if (isNaN(result)) {
+                    expression = 'Error';
+                } else {
+                    expression = result.toString();
+                }
+                
+                shouldResetDisplay = true;
+                updateDisplay();
+            } catch (error) {
+                expression = 'Error';
+                updateDisplay();
+                shouldResetDisplay = true;
+            }
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
